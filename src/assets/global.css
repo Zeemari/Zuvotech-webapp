@@ -1,0 +1,32 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Bebas-neue";
+  src: url("./fonts/bebas/BebasNeue-Regular.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Manrope";
+  src: url("./fonts/manrope/Manrope-Regular.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+*:focus {
+  outline: none;
+}
+
+body {
+  font-family: "Manrope";
+}
+
+.border-gradient {
+  border: 1px solid transparent; 
+  border-image: linear-gradient(99deg, #7ED407 0%, #101508 40%, #96FF05 70%, #61882B 100%);
+  border-image-slice: 1;
+}
+

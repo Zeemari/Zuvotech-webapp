@@ -1,0 +1,23 @@
+<svg width="1511" height="923" viewBox="0 0 1511 923" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="1512" height="921.113" transform="matrix(-1 0 0 1 1512.76 0.970215)" fill="url(#paint0_linear_318_511)"/>
+<mask id="mask0_318_511" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="1513" height="923">
+<rect width="1512" height="921.113" transform="matrix(-1 0 0 1 1512.76 0.970215)" fill="#101508"/>
+</mask>
+<g mask="url(#mask0_318_511)">
+<mask id="mask1_318_511" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="1513" height="923">
+<rect width="1512" height="921.113" transform="matrix(-1 0 0 1 1512.76 0.970215)" fill="#101508"/>
+</mask>
+<g mask="url(#mask1_318_511)">
+<path d="M2710.52 -347.681C2682.49 -272.344 2709.03 248.811 2544.79 277.173C2339.49 312.625 2084.72 -516.081 1488.61 24.5726C892.498 565.226 577.797 -674.464 385.432 -170.417C187.552 348.078 -12.8011 -259.049 -326.935 -551.534" stroke="#989898" stroke-opacity="0.17" stroke-width="38"/>
+<path opacity="0.2" d="M2710.52 -38.3629C2682.49 36.9741 2709.03 558.129 2544.79 586.491C2339.49 621.943 2084.72 -206.763 1488.61 333.89C892.498 874.544 577.797 -365.146 385.432 138.901C187.552 657.396 -12.8011 50.269 -326.935 -242.216" stroke="#989898" stroke-opacity="0.17" stroke-width="38"/>
+<path d="M2710.52 211.714C2682.49 287.051 2709.03 808.206 2544.79 836.568C2339.49 872.02 2084.72 43.3143 1488.61 583.968C892.498 1124.62 577.797 -115.069 385.432 388.978C187.552 907.473 -12.8011 300.346 -326.935 7.86133" stroke="#989898" stroke-opacity="0.17" stroke-width="38"/>
+<path opacity="0.3" d="M2710.52 483.172C2682.49 558.509 2709.03 1079.66 2544.79 1108.03C2339.49 1143.48 2084.72 314.772 1488.61 855.425C892.498 1396.08 577.797 156.388 385.432 660.435C187.552 1178.93 -12.8011 571.804 -326.935 279.319" stroke="#989898" stroke-opacity="0.17" stroke-width="38"/>
+</g>
+</g>
+<defs>
+<linearGradient id="paint0_linear_318_511" x1="605.374" y1="-908.531" x2="2881.14" y2="-587.395" gradientUnits="userSpaceOnUse">
+<stop stop-color="#101508"/>
+<stop offset="1" stop-color="#61882B"/>
+</linearGradient>
+</defs>
+</svg>
