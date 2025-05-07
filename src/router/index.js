@@ -13,6 +13,7 @@ import AddCatalogue from "@/views/AddCatalogue.vue";
 import NotificationPage from "@/views/NotificationPage.vue";
 import SettingsPage from "@/views/SettingsPage.vue";
 import WalletPage from "@/views/WalletPage.vue";
+import EditCatalogue from "@/views/EditCatalogue.vue";
 
 const routes = [
   {
@@ -70,6 +71,11 @@ const routes = [
         path: "/catalogue/add-catalogue",
         name: "add-catalogue",
         component: AddCatalogue,
+      },
+      {
+        path: "/catalogue/edit-catalogue",
+        name: "edit-catalogue",
+        component: EditCatalogue,
       },
       {
         path: "/analytics",

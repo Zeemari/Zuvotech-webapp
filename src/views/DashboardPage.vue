@@ -93,7 +93,8 @@
         class="border-t border-gray-300 absolute left-0 right-0 top-1/2 transform -translate-y-1/2"
       ></div>
       <div class="relative z-10 flex justify-center">
-        <button
+        <router-link
+          to="/catalogue/add-catalogue"
           class="bg-green font-medium text-black py-2 px-6 rounded-full flex items-center gap-2 shadow text-xs"
         >
           Add Catalogue
@@ -103,7 +104,7 @@
               <img src="../assets/images/plus-sign.svg" alt="" class="h-4">
             </span
           >
-        </button>
+        </router-link>
       </div>
     </div>
 

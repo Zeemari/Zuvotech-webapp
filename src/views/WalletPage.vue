@@ -3,7 +3,7 @@
     <div class="grid grid-cols-1 md:grid-cols-4 gap-4 items-start">
       <!-- Total Earnings -->
       <div
-        class="bg-black text-white rounded-3xl p-6 relative overflow-hidden md:col-span-2 h-full"
+        class="bg-black text-white rounded-3xl p-6 relative z-0 overflow-hidden md:col-span-2 h-full"
       >
         <div class="text-sm mb-2">Total Earnings</div>
         <div class="text-3xl font-bold absolute bottom-4">
@@ -24,24 +24,51 @@
             />
           </svg>
         </div>
+
+        <!-- Background vector line implementation -->
+        <div class="absolute inset-0 -z-10">
+          <img
+            src="../assets/images/total-earnings.svg"
+            alt="vector lines"
+            class="w-full h-full object-cover opacity-100 pointer-events-none"
+          />
+        </div>
       </div>
 
       <!-- Middle Column -->
       <div class="flex flex-col gap-4 md:col-span-2">
         <!-- Payouts -->
         <div
-          class="bg-white text-black rounded-3xl p-6 relative overflow-hidden flex-1 border"
+          class="bg-white text-black rounded-3xl p-6 relative z-10 overflow-hidden flex-1 border"
         >
           <div class="text-sm mb-2">Payouts</div>
           <div class="text-xl font-bold">₦200,000,000,000.02</div>
+
+          <!-- Background vector line implementation -->
+          <div class="absolute inset-0 -z-10">
+            <img
+              src="../assets/images/pay-icon.svg"
+              alt="vector lines"
+              class="w-full h-full object-cover opacity-100 pointer-events-none"
+            />
+          </div>
         </div>
 
         <!-- Pending payment -->
         <div
-          class="bg-gray-500 text-white rounded-3xl p-6 relative overflow-hidden flex-1 border"
+          class="bg-[#404040] text-white rounded-3xl p-6 relative z-0 overflow-hidden flex-1 border"
         >
           <div class="text-sm mb-2">Pending Payment</div>
           <div class="text-xl font-bold">₦200,000,000,000.02</div>
+
+          <!-- Background vector line implementation -->
+          <div class="absolute inset-0 -z-10">
+            <img
+              src="../assets/images/pend-icon.svg"
+              alt="vector lines"
+              class="w-full h-full object-cover opacity-100 pointer-events-none"
+            />
+          </div>
         </div>
       </div>
     </div>

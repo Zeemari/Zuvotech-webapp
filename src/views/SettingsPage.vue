@@ -92,7 +92,7 @@
             alt="vector lines"
             class="w-full h-full object-cover opacity-100"
           />
-        </div>>
+        </div>
       </div>
     </div>
 

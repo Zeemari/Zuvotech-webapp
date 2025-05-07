@@ -2,10 +2,19 @@
   <main class="bg-white min-h-screen">
     <!-- Top Card -->
     <div
-      class="bg-black text-white rounded-3xl p-6 mb-6 flex flex-col justify-between h-40"
+      class="bg-black text-white relative z-0 rounded-3xl p-6 mb-6 flex flex-col justify-between h-60"
     >
       <div class="text-sm">No. of Catalogue</div>
       <div class="text-5xl font-bold">60</div>
+
+      <!-- Background vector line -->
+      <div class="absolute inset-0 -z-10 pointer-events-none">
+          <img
+            src="../assets/images/catalogue-icon.svg"
+            alt="vector lines"
+            class="w-full h-full object-cover opacity-100"
+          />
+        </div>
     </div>
 
     <!-- Catalogue List Card -->
@@ -16,16 +25,7 @@
       >
         <div class="flex items-center gap-2">
           <div class="bg-green text-white rounded-full p-2">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              class="h-5 w-5"
-              viewBox="0 0 20 20"
-              fill="currentColor"
-            >
-              <path
-                d="M9 4.804V15.196C9 15.846 9.61 16.28 10.196 16.039L17.804 12.804C18.388 12.564 18.388 11.436 17.804 11.196L10.196 7.961C9.61 7.72 9 8.154 9 8.804V4.804ZM8 4.804V15.196C8 15.846 7.39 16.28 6.804 16.039L-0.804 12.804C-1.388 12.564 -1.388 11.436 -0.804 11.196L6.804 7.961C7.39 7.72 8 8.154 8 8.804V4.804Z"
-              />
-            </svg>
+            <img src="../assets/images/list-icon.svg" alt="" class="h-6">
           </div>
           <span class="text-lg font-medium">List of Catalogue</span>
         </div>
@@ -44,7 +44,7 @@
           <div class="relative z-10 flex justify-center">
             <router-link to="/catalogue/add-catalogue" class="bg-green text-black py-2 px-6 rounded-full flex justify-between items-center gap-2 shadow whitespace-nowrap w-full sm:w-auto">
               <span>Add Catalogue</span>
-              <span class="bg-[#a2e14c] p-2 w-6 h-6 flex items-center justify-center rounded-full text-white">+</span>
+              <span class="bg-[#a2e14c] p-2 w-6 h-6 flex items-center justify-center rounded-full text-black text-3xl">+</span>
             </router-link>
         </div>
         </div>
@@ -72,7 +72,7 @@
             >
               <td class="p-3">
                 <div
-                  class="bg-green text-white w-6 h-6 rounded-full flex items-center justify-center"
+                  class="bg-green text-black w-6 h-6 rounded-full flex items-center justify-center"
                 >
                   {{ index }}
                 </div>
@@ -89,11 +89,12 @@
                 <span v-else class="text-green-600 font-medium">894 ↑</span>
               </td>
               <td class="p-3">
-                <button
+                <router-link
+                  to="/catalogue/edit-catalogue"
                   class="bg-black text-white px-4 py-1 rounded-full text-xs"
                 >
                   Edit
-                </button>
+                </router-link>
               </td>
             </tr>
           </tbody>

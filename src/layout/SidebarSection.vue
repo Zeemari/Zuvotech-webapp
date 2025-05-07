@@ -17,12 +17,11 @@
           :key="item.name"
           :to="item.path"
           class="relative gap-4 flex items-center text-sm font-medium text-gray-700 hover:text-green-500 pr-4"
-          :class="{ 'text-green': $route.path === item.path }"
+          :class="{ 'text-green': $route.path.startsWith(item.path) }"
         >
-          <!-- Right indicator bar -->
           <div
             class="absolute right-[-40px] top-1/2 -translate-y-1/2 w-1 h-10 bg-green rounded-full"
-            v-if="$route.path === item.path"
+            v-if="$route.path.startsWith(item.path)"
           ></div>
 
           <div class="w-full flex items-center gap-4">
