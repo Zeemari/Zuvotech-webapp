@@ -9,6 +9,9 @@ import DashboardPage from "@/views/DashboardPage.vue";
 import DashboardLayout from "@/layout/DashboardLayout.vue";
 import CataloguePage from "@/views/CataloguePage.vue";
 import AnalyticsPage from "@/views/AnalyticsPage.vue";
+import AddCatalogue from "@/views/AddCatalogue.vue";
+import NotificationPage from "@/views/NotificationPage.vue";
+import SettingsPage from "@/views/SettingsPage.vue";
 import WalletPage from "@/views/WalletPage.vue";
 
 const routes = [
@@ -51,7 +54,7 @@ const routes = [
   },
   {
     path: "/dashboard",
-    component: DashboardLayout, // hypothetical layout file
+    component: DashboardLayout,
     children: [
       {
         path: "",
@@ -64,6 +67,11 @@ const routes = [
         component: CataloguePage,
       },
       {
+        path: "/catalogue/add-catalogue",
+        name: "add-catalogue",
+        component: AddCatalogue,
+      },
+      {
         path: "/analytics",
         name: "analytics",
         component: AnalyticsPage,
@@ -72,6 +80,16 @@ const routes = [
         path: "/wallet",
         name: "wallet",
         component: WalletPage,
+      },
+      {
+        path: "/notifications",
+        name: "notifications",
+        component: NotificationPage,
+      },
+      {
+        path: "/settings",
+        name: "settings",
+        component: SettingsPage,
       }
     ]
   }  

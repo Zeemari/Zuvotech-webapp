@@ -42,10 +42,10 @@
             </button>
           </div>
           <div class="relative z-10 flex justify-center">
-            <button class="bg-green text-black py-2 px-6 rounded-full flex justify-between items-center gap-2 shadow whitespace-nowrap w-full sm:w-auto">
-            <span>Add Catalogue</span>
-            <span class="bg-[#a2e14c] p-2 w-6 h-6 flex items-center justify-center rounded-full text-white">+</span>
-          </button>
+            <router-link to="/catalogue/add-catalogue" class="bg-green text-black py-2 px-6 rounded-full flex justify-between items-center gap-2 shadow whitespace-nowrap w-full sm:w-auto">
+              <span>Add Catalogue</span>
+              <span class="bg-[#a2e14c] p-2 w-6 h-6 flex items-center justify-center rounded-full text-white">+</span>
+            </router-link>
         </div>
         </div>
       </div>

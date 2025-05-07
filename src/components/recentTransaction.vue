@@ -16,33 +16,39 @@
 
         <div class="overflow-x-auto">
           <table class="w-full text-left">
-            <thead class="text-black font-light text-sm">
+            <thead class="text-gray-500 text-sm">
               <tr class="py-6">
-                <th></th>
-                <th>Performer</th>
-                <th>Track Title</th>
-                <th>Royalty</th>
-                <th>Rank</th>
+                <th class="px-4 py-4"></th>
+                <th class="px-4 py-4">Performer</th>
+                <th class="px-4 py-4">Track Title</th>
+                <th class="px-4 py-4">Royalty</th>
+                <th class="px-4 py-4">Rank</th>
               </tr>
             </thead>
             <tbody>
               <tr
-                v-for="i in 6"
+                v-for="i in 4"
                 :key="i"
                 class="border-b text-sm text-gray-800 mt-4"
               >
-                <td class="py-2">
+                <td class="py-4 px-4">
                   <span
                     class="bg-green rounded-full p-2 w-5 h-5 flex items-center justify-center text-sm"
                     >{{ i }}</span
                   >
                 </td>
-                <td>Williams</td>
-                <td class="font-bold">I believe I can fly</td>
-                <td>₦200,000,000,000.02</td>
-                <td class="font-bold text-right">
-                  <span v-if="i % 2 === 0" class="text-red-500">1894 ↓</span>
-                  <span v-else class="text-green-500">894 ↑</span>
+                <td class="py-2 px-4">Williams</td>
+                <td class="py-2 px-4 font-bold">I believe I can fly</td>
+                <td class="py-2 px-4">₦200,000,000,000.02</td>
+                <td class="font-bold text-right py-2 px-4">
+                  <span class="flex items-center gap-1">
+                    {{ i % 2 === 0 ? 1894 : 894 }} &nbsp;
+                    <i
+                      v-if="i % 2 === 0"
+                      class="fa-solid fa-angle-down text-red-500"
+                    ></i>
+                    <i v-else class="fa-solid fa-angle-up text-green"></i>
+                  </span>
                 </td>
               </tr>
             </tbody>

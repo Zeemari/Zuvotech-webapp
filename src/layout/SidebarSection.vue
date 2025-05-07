@@ -11,7 +11,7 @@
       </div>
 
       <!-- Navigation -->
-      <nav class="flex flex-col items-start space-y-8">
+      <nav class="flex flex-col items-start space-y-9">
         <router-link
           v-for="item in navItems"
           :key="item.name"
@@ -25,8 +25,10 @@
             v-if="$route.path === item.path"
           ></div>
 
-          <img :src="item.icon" :alt="item.name" class="w-5 h-5" />
-          <span>{{ item.name }}</span>
+          <div class="w-full flex items-center gap-4">
+            <img :src="item.icon" :alt="item.name" class="w-5 h-5" />
+            <span class="inline-block w-20 truncate">{{ item.name }}</span>
+          </div>
         </router-link>
       </nav>
     </div>
@@ -35,25 +37,47 @@
     <div class="flex flex-col justify-between flex-1 mt-8">
       <!-- Notification & Settings Links with bottom border -->
       <div class="flex flex-col items-start space-y-6 pb-6">
+        <!-- Notifications -->
         <div class="w-full border-t border-gray-300 pt-6">
           <router-link
             to="/notifications"
-            class="flex items-center px-10 space-x-3 text-sm text-gray-700 hover:text-green-500 w-full"
+            class="relative flex items-center px-6 space-x-3 text-sm text-gray-700 hover:text-green-500 w-full"
+            :class="{ 'text-green': $route.path === '/notifications' }"
           >
+            <!-- Always rendered, toggle visibility -->
+            <div
+              class="absolute right-[-2px] top-1/2 -translate-y-1/2 w-1 h-10 bg-green rounded-full transition-opacity"
+              :class="{
+                'opacity-100': $route.path === '/notifications',
+                'opacity-0': $route.path !== '/notifications',
+              }"
+            ></div>
+
             <img
               src="../assets/images/notification-vector.svg"
               alt="Notification"
               class="w-5 h-5"
             />
-            <span>Notification</span>
+            <span>Notifications</span>
           </router-link>
         </div>
 
+        <!-- Settings -->
         <div class="w-full border-t border-gray-300 pt-6 pb-10">
           <router-link
             to="/settings"
-            class="flex items-center px-10 space-x-3 text-sm text-gray-700 hover:text-green-500 w-full"
+            class="relative flex items-center px-6 space-x-3 text-sm text-gray-700 hover:text-green-500 w-full"
+            :class="{ 'text-green': $route.path === '/settings' }"
           >
+            <!-- Always rendered, toggle visibility -->
+            <div
+              class="absolute right-[-2px] top-1/2 -translate-y-1/2 w-1 h-10 bg-green rounded-full transition-opacity"
+              :class="{
+                'opacity-100': $route.path === '/settings',
+                'opacity-0': $route.path !== '/settings',
+              }"
+            ></div>
+
             <img
               src="../assets/images/settings-vector.svg"
               alt="Settings"
@@ -86,7 +110,7 @@ const navItems = [
   {
     name: "Dashboard",
     path: "/dashboard",
-    icon: require("../assets/images/dashboard-vector.svg"),
+    icon: require("../assets/images/dashboard-icon.svg"),
   },
   {
     name: "Catalogue",
