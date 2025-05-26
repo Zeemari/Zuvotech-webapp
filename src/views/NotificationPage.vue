@@ -10,14 +10,14 @@
         </div>
   
         <!-- Search bar -->
-        <div class="flex items-center bg-white border border-gray-300 rounded-full px-4 py-2 w-[400px]">
+        <!-- <div class="flex items-center bg-white border border-gray-300 rounded-full px-4 py-2 w-[400px]">
           <input
             type="text"
             placeholder="Search transaction by name, id, amount"
             class="flex-1 text-sm focus:outline-none"
           />
           <button class="ml-2 bg-green text-black px-4 py-1.5 text-sm font-medium rounded-full">Search</button>
-        </div>
+        </div> -->
       </div>
   
       <!-- Notification items -->

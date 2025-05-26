@@ -16,7 +16,9 @@
         <div
           class="flex items-center bg-[#EEF9DD] rounded-full px-3 py-1 space-x-2"
         >
-          <span class="font-semibold truncate max-w-[60px]">Bolu..</span>
+          <span class="font-semibold truncate max-w-[60px]">{{
+            user.name
+          }}</span>
           <div class="w-px h-4 bg-black opacity-20"></div>
           <span class="text-xs">ID. 199940438</span>
           <img
@@ -28,15 +30,15 @@
 
         <!-- Notification Bell -->
         <div class="relative ml-4">
-          <!-- <span
-            class="absolute -top-2 -right-2 bg-black text-white text-[10px] px-[6px] py-[1px] rounded-full"
+          <span
+            class="absolute -top-2 w-5 h-5 flex items-center justify-center -right-2 bg-black text-white text-[10px] px-[6px] py-[1px] rounded-full"
           >
             99
-          </span> -->
+          </span>
           <img
-            src="../assets/images/notify.svg"
+            src="../assets/images/notification-vector.svg"
             alt="Notifications"
-            class="h-10"
+            class="h-6"
           />
         </div>
       </div>
@@ -48,7 +50,7 @@
     class="hidden md:flex items-center justify-between px-6 py-2 bg-white"
   >
     <!-- Left Side -->
-    <h1 class="text-sm tracking-wide">
+    <h1 class="text-base tracking-wide">
       Welcome to <span class="font-bold">Green Light Music Publishing</span>
     </h1>
 
@@ -58,9 +60,11 @@
       <div
         class="flex items-center bg-[#EEF9DD] rounded-full px-4 py-1 space-x-3"
       >
-        <span class="font-semibold truncate max-w-[50px]">Bolu..</span>
+        <span class="font-semibold truncate max-w-[100px]">{{
+          user.name
+        }}</span>
         <div class="w-px h-4 bg-black opacity-50"></div>
-        <span class="text-xs">ID. 199940438</span>
+        <span class="text-xs">{{ user.role }}</span>
         <img
           src="../assets/images/id-image.svg"
           alt="Profile"
@@ -70,15 +74,15 @@
 
       <!-- Notification Bell -->
       <div class="relative">
-        <!-- <span
-          class="absolute -top-2 -right-2 bg-black text-white text-[10px] px-[6px] py-[1px] rounded-full"
+        <span
+          class="absolute -top-2 w-5 h-5 flex items-center justify-center -right-2 bg-black text-white text-[10px] px-[6px] py-[1px] rounded-full"
         >
           99
-        </span> -->
+        </span>
         <img
-          src="../assets/images/notify.svg"
+          src="../assets/images/notification-vector.svg"
           alt="Notifications"
-          class="h-10"
+          class="h-6"
         />
       </div>
     </div>
@@ -92,6 +96,11 @@ export default {
       type: Boolean,
       required: true,
     },
+  },
+  data() {
+    return {
+      user: JSON.parse(localStorage.getItem("user")),
+    };
   },
 };
 </script>

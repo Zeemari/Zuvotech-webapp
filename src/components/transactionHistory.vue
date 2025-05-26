@@ -44,11 +44,10 @@
           <tr class="text-sm text-gray-600">
             <th class="px-4 py-3">&nbsp;</th>
             <th class="px-4 py-3">Transaction Id.</th>
-            <th class="px-4 py-3">Method of payment</th>
-            <th class="px-4 py-3">Name on Payment</th>
+            <th class="px-4 py-3">Payment Type</th>
+            <th class="px-4 py-3">Reference</th>
             <th class="px-4 py-3">Amount</th>
             <th class="px-4 py-3">Status</th>
-            <th class="px-4 py-3">Date</th>
           </tr>
         </thead>
         <tbody class="text-sm">
@@ -61,70 +60,128 @@
               <div
                 class="w-6 h-6 bg-green text-black text-xs rounded-full flex items-center justify-center"
               >
-                {{ index + 1 }}
+                {{ (currentPage - 1) * perPage + index + 1 }}
               </div>
             </td>
             <td class="px-4 py-4">{{ transaction.id }}</td>
-            <td class="px-4 py-4 font-bold">{{ transaction.method }}</td>
-            <td class="px-4 py-4">{{ transaction.name }}</td>
+            <td class="px-4 py-4 font-bold">{{ transaction.type }}</td>
+            <td class="px-4 py-4">{{ transaction.reference }}</td>
             <td class="px-4 py-4 font-bold">
-              ₦{{
+              {{ transaction.amount }}
+              <!-- {{
                 Number(transaction.amount).toLocaleString("en-NG", {
                   minimumFractionDigits: 2,
                 })
-              }}
+              }} -->
             </td>
             <td class="px-4 py-4">
               <div
                 class="bg-[#eaf8d7] text-black rounded-full px-3 py-1 inline-flex items-center gap-2"
               >
                 <span class="w-2 h-2 bg-green rounded-full"></span>
-                Complete
+                {{ transaction.status }}
               </div>
             </td>
-            <td class="px-4 py-4 text-gray-500">{{ transaction.date }}</td>
           </tr>
         </tbody>
       </table>
+    </div>
+    <!-- Pagination Controls -->
+    <div class="flex justify-end items-center mt-4 gap-2">
+      <button
+        class="px-3 py-1 rounded bg-gray-200 text-gray-700"
+        :disabled="currentPage === 1 || loading"
+        @click="changePage(currentPage - 1)"
+      >
+        Previous
+      </button>
+      <span>Page {{ currentPage }} of {{ totalPages }}</span>
+      <button
+        class="px-3 py-1 rounded bg-gray-200 text-gray-700"
+        :disabled="currentPage === totalPages || loading"
+        @click="changePage(currentPage + 1)"
+      >
+        Next
+      </button>
     </div>
   </main>
 </template>
 
 <script>
+import apiService from "@/services/apiService";
+
+import { showErrorToast, showInfoToast } from "@/services/toastService";
+// import { showLoadingAlert, showErrorAlert } from "@/services/reusableService";
+// import Swal from "sweetalert2";
+// import 'sweetalert2/dist/sweetalert2.min.css';
+
 export default {
   data() {
     return {
-      transactions: [
-        {
-          id: "13339555093ba",
-          method: "Bank Transfer",
-          name: "John Doe",
-          amount: 2000000.02,
-          date: "01.06.2024 | 08:85",
-        },
-        {
-          id: "13339555093ba",
-          method: "Paypal",
-          name: "John Doe",
-          amount: 2000000.02,
-          date: "01.06.2024 | 08:85",
-        },
-        {
-          id: "13339555093ba",
-          method: "Bank Transfer",
-          name: "John Doe",
-          amount: 2000000.02,
-          date: "01.06.2024 | 08:85",
-        },
-        {
-          id: "13339555093ba",
-          method: "Bank Transfer",
-          name: "John Doe",
-          amount: 2000000.02,
-          date: "01.06.2024 | 08:85",
-        },
-      ],
+      transactions: [],
+      loading: false,
+      error: null,
+      currentPage: 1,
+      perPage: 10,
+      totalPages: 1,
+      balance: "",
     };
+  },
+  methods: {
+    async fetchTransactions(page = 1) {
+      this.loading = true;
+      try {
+        await showInfoToast("Loading transactions...");
+        const token = localStorage.getItem('authToken');
+        if (!token) {
+          await showErrorToast('You are not logged in. Please log in again.');
+          throw new Error('No authToken found in localStorage. Please log in again.');
+        }
+        const identifier = localStorage.getItem("identifier");
+        if (!identifier) {
+          await showErrorToast("No identifier found in localStorage. Please log in again.");
+          throw new Error("No identifier found in localStorage. Please log in again.");
+        }
+        const params = { identifier, per_page: this.perPage, page };
+        const response = await apiService.getWalletTransactions(params);
+        if (!response || !response.data || !response.data.transactions.data) {
+          throw new Error('Invalid response format from server');
+        }
+        this.transactions = response.data.transactions.data || [];
+        this.totalPages = response.data.transactions.last_page || 1;
+        this.currentPage = response.data.transactions.current_page || 1;
+      } catch (error) {
+        this.error = error;
+        console.error('API error:', error);
+        if (error.response) {
+          console.error('API error response:', error.response);
+        }
+        await showErrorToast(error.response?.data?.message || "Failed to load transactions");
+      } finally {
+        this.loading = false;
+        
+      }
+    },
+    async fetchBalance() {
+      try {
+        const response = await apiService.getWallet();
+        this.balance = response.data.balance;
+      } catch (error) {
+        console.error('API error:', error);
+        if (error.response) {
+          console.error('API error response:', error.response);
+        }
+        await showErrorToast(error.response?.data?.message || "Failed to load balance");
+      }
+    },
+    changePage(page) {
+      if (page >= 1 && page <= this.totalPages && page !== this.currentPage) {
+        this.fetchTransactions(page);
+      }
+    },
+  },
+  async mounted() {
+    await this.fetchTransactions(1);
   },
 };
 </script>

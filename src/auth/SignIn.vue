@@ -1,13 +1,9 @@
 <template>
-  <div
-    class="bg-white px-4 py-10 md:py-16 rounded-[30px] border text-center w-full h-full flex flex-col"
-  >
+  <div class="bg-white px-4 py-6 md:py-8 rounded-[50px] border-2 text-center w-full h-full flex flex-col overflow-hidden">
     <!-- Step 1: Sign up with Email and Password -->
     <div v-if="step === 1" class="flex flex-col justify-between h-full">
       <!-- Title -->
-      <h2
-        class="text-center text-3xl text-black mb-6 content-style tracking-normal"
-      >
+      <h2 class="text-center text-2xl md:text-3xl text-black mb-4 md:mb-6 content-style tracking-normal">
         LOG IN
       </h2>
 
@@ -44,7 +40,7 @@
       <div class="flex-grow"></div>
 
       <!-- Continue Button -->
-      <div class="px-4 mt-10 mb-6">
+      <div class="px-4 mt-6 mb-4">
         <button
           class="w-full bg-green text-black py-3 rounded-full text-lg font-bold"
           @click="loginUser"
@@ -58,7 +54,7 @@
 
 <script>
 import apiService from "@/services/apiService";
-import { showLoadingAlert, showSuccessAlert, showErrorAlert } from "@/services/reusableService";
+import { showSuccessToast, showErrorToast, showInfoToast } from "@/services/toastService";
 
 export default {
   data() {
@@ -73,31 +69,58 @@ export default {
   methods: {
     async loginUser() {
       if (!this.email || !this.password) {
-        showErrorAlert("Please fill in both email and password.");
+        showErrorToast("Please fill in both email and password.");
         return;
       }
 
       try {
-        showLoadingAlert("Logging you in...");
+        showInfoToast("Logging you in...");
+
         const response = await apiService.createLogin({
           email: this.email,
           password: this.password,
-          source: this.source
+          source: this.source,
         });
 
-        const token = response.data.token;
+        if (!response || !response.data) {
+          throw new Error('Invalid response from server');
+        }
+
+        const { token, data } = response.data;
+        const { user, composer } = data;
+
+        if (!token || !user) {
+          throw new Error('Invalid login response data');
+        }
+
+        // Store the token
         localStorage.setItem("authToken", token);
 
-        await showSuccessAlert("Login is successful!");
+        // Store the identifier
+        if (composer && composer.id) {
+          localStorage.setItem("identifier", composer.id);
+        }else {
+          localStorage.setItem("identifier",user.id);
+        }
+
+        // Store the role
+        if (user && user.role) {
+          localStorage.setItem("userRole", user.role);
+        } else {
+          localStorage.removeItem("userRole");
+        }
+
+        showSuccessToast("Login is successful!");
 
         // Redirect to dashboard
-        this.$router.push("/dashboard");
+        await this.$router.push("/dashboard");
       } catch (error) {
-        const message = error.response?.data?.message || "Login failed!";
-        showErrorAlert(message);
+        console.error('Login error:', error);
+        const message = error.response?.data?.message || "Login failed! Please try again.";
+        showErrorToast(message);
       }
-    }
-  }
+    },
+  },
 };
 </script>
 

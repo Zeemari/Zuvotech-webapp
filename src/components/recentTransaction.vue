@@ -19,32 +19,49 @@
             <thead class="text-gray-500 text-sm">
               <tr class="py-6">
                 <th class="px-4 py-4"></th>
-                <th class="px-4 py-4">Performer</th>
-                <th class="px-4 py-4">Track Title</th>
-                <th class="px-4 py-4">Royalty</th>
-                <th class="px-4 py-4">Rank</th>
+                <th class="p-3">Performer</th>
+                <th class="p-3">Track Title</th>
+                <th class="p-3">Royalty Type</th>
+                <th class="p-3">Royalty</th>
+                <th class="p-3">Rank</th>
+                <th class="p-3"></th>
               </tr>
             </thead>
             <tbody>
-              <tr
-                v-for="i in 4"
-                :key="i"
-                class="border-b text-sm text-gray-800 mt-4"
-              >
-                <td class="py-4 px-4">
-                  <span
-                    class="bg-green rounded-full p-2 w-5 h-5 flex items-center justify-center text-sm"
-                    >{{ i }}</span
-                  >
+              <tr v-if="loading">
+                <td colspan="7" class="text-center p-6">Loading...</td>
+              </tr>
+              <tr v-else-if="error">
+                <td colspan="7" class="text-center p-6 text-red-500">
+                  Failed to load catalogues.
                 </td>
-                <td class="py-2 px-4">Williams</td>
-                <td class="py-2 px-4 font-bold">I believe I can fly</td>
-                <td class="py-2 px-4">₦200,000,000,000.02</td>
-                <td class="font-bold text-right py-2 px-4">
+              </tr>
+              <tr v-else-if="catalogues.length === 0">
+                <td colspan="7" class="text-center p-6">
+                  No catalogues found.
+                </td>
+              </tr>
+              <tr
+                v-for="(cat, index) in catalogues"
+                :key="cat.id || index"
+                class="border-b hover:bg-gray-50"
+              >
+                <td class="p-3">
+                  <div
+                    class="bg-green text-black w-6 h-6 rounded-full flex items-center justify-center"
+                  >
+                    {{ index + 1 }}
+                  </div>
+                </td>
+                <td class="p-3">{{ cat.performer || "-" }}</td>
+                <td class="p-3 font-bold">{{ cat.title || "-" }}</td>
+                <td class="p-3">{{ cat.royalty_type || "Default" }}</td>
+                <td class="p-3">₦{{ numberWithCommas(cat.royalty || 0) }}</td>
+                <td class="font-bold text-right p-3">
                   <span class="flex items-center gap-1">
-                    {{ i % 2 === 0 ? 1894 : 894 }} &nbsp;
+                    {{ cat.rank || "-" }}&nbsp;
                     <i
-                      v-if="i % 2 === 0"
+                      v-if="index % 2 === 0"
                       class="fa-solid fa-angle-down text-red-500"
                     ></i>
                     <i v-else class="fa-solid fa-angle-up text-green"></i>
@@ -134,8 +151,83 @@
 </template>
 
 <script>
+import { showErrorToast, showInfoToast } from "@/services/toastService";
+import apiService from "@/services/apiService";
+
 export default {
   name: "RecentTransaction",
+  data() {
+    return {
+      balance: "",
+      catalogues: [],
+      currentPage: 1,
+      perPage: 10,
+      totalPages: 1,
+      totalItems: 0,
+    };
+  },
+  methods: {
+    numberWithCommas(x) {
+      return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    },
+    async fetchBalance() {
+      try {
+        const response = await apiService.getWallet();
+        this.balance = response.data.balance;
+      } catch (error) {
+        console.error("API error:", error);
+        if (error.response) {
+          console.error("API error response:", error.response);
+        }
+        await showErrorToast(
+          error.response?.data?.message || "Failed to load balance"
+        );
+      }
+    },
+    async fetchCatalogues(page = 1) {
+      this.loading = true;
+      try {
+        await showInfoToast("Loading catalogues...");
+        const token = localStorage.getItem("authToken");
+        if (!token) {
+          await showErrorToast("You are not logged in. Please log in again.");
+          throw new Error(
+            "No authToken found in localStorage. Please log in again."
+          );
+        }
+        const identifier = localStorage.getItem("identifier");
+        if (!identifier) {
+          await showErrorToast(
+            "No identifier found in localStorage. Please log in again."
+          );
+          throw new Error(
+            "No identifier found in localStorage. Please log in again."
+          );
+        }
+        const params = { identifier, per_page: this.perPage, page };
+        const response = await apiService.getAllCatalogues(params);
+        if (!response?.data?.catalogues) {
+          throw new Error("Invalid response format from server");
+        }
+        this.catalogues = response.data.catalogues.data || [];
+        this.currentPage = response.data.catalogues.current_page || 1;
+        this.totalPages = response.data.catalogues.last_page || 1;
+        this.totalItems = response.data.catalogues.total || 0;
+      } catch (error) {
+        this.error = error;
+        console.error("API error:", error);
+        await showErrorToast(
+          error.response?.data?.message || "Failed to load catalogues"
+        );
+      } finally {
+        this.loading = false;
+      }
+    },
+  },
+  mounted() {
+    this.fetchBalance();
+    this.fetchCatalogues(1);
+  },
 };
 </script>
 

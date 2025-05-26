@@ -14,6 +14,13 @@ import NotificationPage from "@/views/NotificationPage.vue";
 import SettingsPage from "@/views/SettingsPage.vue";
 import WalletPage from "@/views/WalletPage.vue";
 import EditCatalogue from "@/views/EditCatalogue.vue";
+import ComposerPage from "@/views/ComposerPage.vue";
+import AddComposer from "@/views/AddComposer.vue";
+import EditComposer from "@/views/EditComposer.vue";
+import ProfileManagement from "@/views/ProfileManagement.vue";
+import PaymentSettings from "@/views/PaymentSettings.vue";
+import SupportPage from "@/views/SupportPage.vue";
+import LegalPage from "@/views/LegalPage.vue";
 
 const routes = [
   {
@@ -83,6 +90,21 @@ const routes = [
         component: AnalyticsPage,
       },
       {
+        path: "/composers",
+        name: "Composer",
+        component: ComposerPage,
+      },
+      {
+        path: "/composers/add-composer",
+        name: "add-composer",
+        component: AddComposer,
+      },
+      {
+        path: "/composer/edit-composer",
+        name: "edit-composer",
+        component: EditComposer,
+      },
+      {
         path: "/wallet",
         name: "wallet",
         component: WalletPage,
@@ -96,6 +118,26 @@ const routes = [
         path: "/settings",
         name: "settings",
         component: SettingsPage,
+      },
+      {
+        path: "/settings/profile-management",
+        name: "profile-management",
+        component: ProfileManagement,
+      },
+      {
+        path: "/settings/payment-settings",
+        name: "payment-settings",
+        component: PaymentSettings,
+      },
+      {
+        path: "/settings/support",
+        name: "support",
+        component: SupportPage,
+      },
+      {
+        path: "/settings/legal-information",
+        name: "legal-information",
+        component: LegalPage,
       }
     ]
   }  
@@ -104,6 +146,23 @@ const routes = [
 const router = createRouter({
   history: createWebHistory(),
   routes,
+});
+
+// Add navigation guard
+router.beforeEach((to, from, next) => {
+  if (to.path === '/composer') {
+    const userRole = localStorage.getItem('userRole');
+    if (userRole === 'composer') {
+      // Redirect to dashboard if user is a composer
+      next('/dashboard');
+    } else {
+      // Allow access for non-composer users
+      next();
+    }
+  } else {
+    // Allow access to all other routes
+    next();
+  }
 });
 
 export default router;

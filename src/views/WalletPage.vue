@@ -7,7 +7,7 @@
       >
         <div class="text-sm mb-2">Total Earnings</div>
         <div class="text-3xl font-bold absolute bottom-4">
-          ₦200,000,000<sup class="text-xs">.02</sup>
+          {{ balance }}<sup class="text-xs"></sup>
         </div>
         <div class="absolute top-4 right-4">
           <svg
@@ -80,13 +80,10 @@
       ></div>
       <div class="relative z-10 flex justify-center">
         <button
-          class="bg-green text-black py-2 px-6 rounded-full flex items-center gap-2 shadow"
+          class="bg-green text-black py-3 px-6 rounded-full flex items-center justify-between gap-8 shadow"
         >
           Withdraw funds
-          <span
-            class="bg-[#a2e14c] w-6 h-6 flex items-center justify-center rounded-full text-white"
-            >+</span
-          >
+          <img src="../assets/images/icon-withdrawal.svg" alt="">
         </button>
       </div>
     </div>
@@ -97,12 +94,37 @@
 </template>
 
 <script>
+import apiService from "@/services/apiService";
+import { showErrorToast } from "@/services/toastService";
+// import { showErrorAlert } from "@/services/reusableService";
 import transactionHistory from "../components/transactionHistory.vue";
 
 export default {
   name: "WalletPage",
   components: {
     transactionHistory,
+  },
+  data() {
+    return {
+      balance: "",
+    };
+  },
+  methods:{
+    async fetchBalance() {
+      try {
+        const response = await apiService.getWallet();
+        this.balance = response.data.balance;
+      } catch (error) {
+        console.error('API error:', error);
+        if (error.response) {
+          console.error('API error response:', error.response);
+        }
+        await showErrorToast(error.response?.data?.message || "Failed to load balance");
+      }
+    },
+  },
+  mounted() {
+    this.fetchBalance();
   },
 };
 </script>

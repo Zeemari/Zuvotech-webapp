@@ -2,7 +2,7 @@
   <div class="dashboard-layout flex h-screen">
     <!-- Sidebar -->
     <aside
-      class="w-[210px] bg-white bg-cover shadow-lg flex-col justify-between py-6 hidden md:flex"
+      class="w-[220px] h-screen bg-white bg-cover shadow-lg flex-col justify-between py-6 hidden md:flex overflow-hidden"
       :style="{
         backgroundImage: `url(${require('@/assets/images/sidebar-background.svg')})`,
       }"

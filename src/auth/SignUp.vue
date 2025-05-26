@@ -1,12 +1,8 @@
 <template>
-  <div
-    class="bg-white px-4 py-10 md:py-16 rounded-[30px] border text-center w-full h-full flex flex-col"
-  >
+  <div class="bg-white px-4 py-6 md:py-8 rounded-[50px] border-2 text-center w-full h-full flex flex-col overflow-hidden">
     <!-- Step 1: Preferred Language -->
     <div v-if="step === 1" class="flex flex-col h-full">
-      <h2
-        class="text-4xl text-black leading-tight mb-6 content-style tracking-base"
-      >
+      <h2 class="text-3xl md:text-4xl text-black leading-tight mb-4 md:mb-6 content-style tracking-base">
         SET YOUR PREFERRED<br />LANGUAGE
       </h2>
 
@@ -30,14 +26,12 @@
     </div>
 
     <!-- Step 2: Account Type -->
-    <div v-else-if="step === 2" class="flex flex-col items-center w-full mt-14">
-      <h2
-        class="text-4xl text-black leading-tight mb-6 content-style tracking-base"
-      >
+    <div v-else-if="step === 2" class="flex flex-col items-center w-full h-full">
+      <h2 class="text-3xl md:text-4xl text-black leading-tight mb-4 md:mb-6 content-style tracking-base">
         SELECT TYPE
       </h2>
 
-      <div class="flex flex-col gap-6 w-full">
+      <div class="flex flex-col gap-4 md:gap-6 w-full">
         <!-- Composer Card -->
         <div
           class="flex items-center justify-between rounded-[30px] px-2 py-4 shadow-md cursor-pointer hover:scale-[1.01] transition-all"
@@ -89,34 +83,22 @@
     <!-- Step 3: Sign up with Email and Phone number -->
     <div v-else-if="step === 3" class="flex flex-col justify-between h-full">
       <!-- Progress indicator -->
-      <div class="flex justify-between items-center mb-4 -mt-10 px-4">
-        <div
-          class="w-8 h-8 rounded-full bg-black text-white flex items-center justify-center"
-        >
+      <div class="flex justify-between items-center mb-4 px-4">
+        <div class="w-8 h-8 rounded-full bg-black text-white flex items-center justify-center">
           1
         </div>
-        <div
-          class="flex-grow h-0.5 border-t border-dotted border-gray-400 mx-2"
-        ></div>
-        <div
-          class="w-8 h-8 rounded-full bg-black text-white flex items-center justify-center"
-        >
+        <div class="flex-grow h-0.5 border-t border-dotted border-gray-400 mx-2"></div>
+        <div class="w-8 h-8 rounded-full bg-black text-white flex items-center justify-center">
           2
         </div>
-        <div
-          class="flex-grow h-0.5 border-t border-dotted border-gray-400 mx-2"
-        ></div>
-        <div
-          class="w-8 h-8 rounded-full bg-black text-white flex items-center justify-center"
-        >
+        <div class="flex-grow h-0.5 border-t border-dotted border-gray-400 mx-2"></div>
+        <div class="w-8 h-8 rounded-full bg-black text-white flex items-center justify-center">
           3
         </div>
       </div>
 
       <!-- Title -->
-      <h2
-        class="text-center text-3xl text-black mb-6 content-style tracking-normal mt-6"
-      >
+      <h2 class="text-center text-2xl md:text-3xl text-black mb-4 md:mb-6 content-style tracking-normal">
         SIGN UP
       </h2>
 
@@ -134,21 +116,14 @@
 
         <div>
           <label class="text-sm text-black mb-1 block">Phone number</label>
-          <div
-            class="flex items-center border border-gray-400 rounded-xl px-4 py-3 bg-white"
-          >
-            <img
-              src="../assets/images/image.svg"
-              alt="NG"
-              class="w-8 h-8 mr-2"
-            />
-            <span class="text-base text-black mr-2 border-r border-gray-400"
-              >+234</span
-            >
+          <div class="flex items-center border border-gray-400 rounded-xl px-4 py-3 bg-white">
+            <img src="../assets/images/image.svg" alt="NG" class="w-8 h-8 mr-2" />
+            <span class="text-base text-black mr-2 border-r border-gray-400">+234</span>
             <input
               type="tel"
               class="flex-grow focus:outline-none text-base text-black"
               v-model="phone_number"
+              placeholder="8086578909"
             />
           </div>
         </div>
@@ -157,7 +132,7 @@
       <div class="flex-grow"></div>
 
       <!-- Continue Button -->
-      <div class="px-4 mt-10 mb-6">
+      <div class="px-4 mt-6 mb-4">
         <button
           class="w-full bg-green text-black py-3 rounded-full text-lg font-bold"
           @click="goToNextSignupStep"
@@ -433,6 +408,11 @@
             maxlength="1"
             class="w-12 h-12 border border-gray-400 rounded-xl text-center text-lg focus:outline-none focus:border-black"
           />
+          <input
+            type="text"
+            maxlength="1"
+            class="w-12 h-12 border border-gray-400 rounded-xl text-center text-lg focus:outline-none focus:border-black"
+          />
         </div>
       </div>
 
@@ -498,11 +478,7 @@
 
 <script>
 import apiService from "@/services/apiService";
-import {
-  showLoadingAlert,
-  showSuccessAlert,
-  showErrorAlert,
-} from "@/services/reusableService";
+import { showSuccessToast, showErrorToast, showInfoToast } from "@/services/toastService";
 
 export default {
   data() {
@@ -523,6 +499,11 @@ export default {
       showPassword: false,
       showConfirmPassword: false,
     };
+  },
+  computed: {
+    fullPhoneNumber() {
+      return `+234${this.phone_number}`;
+    },
   },
   methods: {
     goToAccountType() {
@@ -546,7 +527,7 @@ export default {
 
     async submitRegistration() {
       if (this.password !== this.password) {
-        showErrorAlert("Passwords do not match!");
+        showErrorToast("Passwords do not match!");
         return;
       }
 
@@ -562,29 +543,29 @@ export default {
         source: this.source,
         role: this.role,
         preferred_language: this.language,
-        confirmPassword: this.password
+        confirmPassword: this.password,
       };
 
       try {
-        showLoadingAlert("Submitting your registration...");
+        showInfoToast("Submitting your registration...");
         await apiService.createRegistration(registrationData);
-        await showSuccessAlert("Registration successful! Sending OTP...");
+        showSuccessToast("Registration successful! Sending OTP...");
         this.sendOtp();
       } catch (error) {
         const message = error.response?.data?.message || "Registration failed!";
-        showErrorAlert(message);
+        showErrorToast(message);
       }
     },
 
     async sendOtp() {
       try {
-        showLoadingAlert("Sending OTP...");
+        showInfoToast("Sending OTP...");
         await apiService.createOtp({ email: this.email });
-        await showSuccessAlert("OTP sent to your email.");
+        showSuccessToast("OTP sent to your email.");
         this.goToSignupInputCodeStep();
       } catch (error) {
         const message = error.response?.data?.message || "Failed to send OTP.";
-        showErrorAlert(message);
+        showErrorToast(message);
       }
     },
 
@@ -594,7 +575,7 @@ export default {
       } else if (field === "confirm") {
         this.showConfirmPassword = !this.showConfirmPassword;
       }
-    }
+    },
   },
 };
 </script>

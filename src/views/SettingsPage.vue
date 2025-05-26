@@ -53,7 +53,7 @@
       <div
         class="bg-white border border-gray-200 w-full md:w-1/2 rounded-3xl p-6 z-0 relative overflow-hidden shadow-md"
       >
-        <div class="flex items-center justify-between mb-2 ">
+        <div class="flex items-center justify-between mb-2">
           <p class="text-sm text-gray-900 mb-1">Subscription plan</p>
           <span
             class="flex items-center gap-2 bg-[#EEF9DD] text-black text-xs font-semibold px-4 py-1 rounded-full"
@@ -78,11 +78,11 @@
         </h3>
 
         <div class="flex items-center justify-end mt-4">
-            <button
-              class="bg-green text-black text-sm font-medium px-6 py-2 rounded-full hover:bg-lime-600 transition"
-            >
-              Renew subscription
-            </button>
+          <button
+            class="bg-green text-black text-sm font-medium px-6 py-2 rounded-full hover:bg-lime-600 transition"
+          >
+            Renew subscription
+          </button>
         </div>
 
         <!-- Background vector line -->
@@ -98,10 +98,11 @@
 
     <!-- Settings list -->
     <div class="space-y-4">
-      <div
+      <router-link
         v-for="item in settings"
         :key="item.label"
-        class="flex items-center justify-between p-2 border border-gray-200 rounded-3xl"
+        :to="item.route"
+        class="flex items-center justify-between p-2 border border-gray-200 rounded-3xl hover:bg-gray-100 transition"
       >
         <div class="flex items-center gap-4">
           <div
@@ -124,7 +125,7 @@
             d="M9 5l7 7-7 7"
           />
         </svg>
-      </div>
+      </router-link>
     </div>
   </main>
 </template>
@@ -137,22 +138,27 @@ export default {
         {
           label: "Profile Management",
           icon: require("@/assets/images/profile-icon.svg"),
+          route: "/settings/profile-management",
         },
         {
           label: "Payment Settings",
           icon: require("@/assets/images/payment-icon.svg"),
+          route: "/settings/payment-settings",
         },
         {
           label: "Change Language",
           icon: require("@/assets/images/change-icon.svg"),
+          route: "/settings/change-language",
         },
         {
           label: "Support",
           icon: require("@/assets/images/support-icon.svg"),
+          route: "/settings/support",
         },
         {
           label: "Legal information",
           icon: require("@/assets/images/legal-icon.svg"),
+          route: "/settings/legal-information",
         },
       ],
     };

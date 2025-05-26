@@ -3,11 +3,11 @@
     <div class="grid grid-cols-1 md:grid-cols-8 gap-4 items-start">
       <!-- Total Earnings -->
       <div
-        class="bg-black text-white rounded-3xl p-6 relative z-0 overflow-hidden md:col-span-4 h-full earnings-background"
+        class="bg-black text-white rounded-3xl p-8 relative z-0 overflow-hidden md:col-span-4 h-full earnings-background"
       >
         <div class="text-sm mb-2">Total Earnings</div>
         <div class="text-3xl font-bold absolute bottom-4 w-full">
-          ₦200,000,000<sup class="text-xs">.02</sup>
+          {{ balance }}<sup class="text-xs"></sup>
         </div>
         <div class="absolute top-4 right-4">
           <img src="../assets/images/up-arrow.svg" alt="" class="h-6" />
@@ -27,7 +27,7 @@
       <div class="flex flex-col gap-4 md:col-span-2">
         <!-- Overall Amount -->
         <div
-          class="bg-black text-white rounded-3xl p-6 relative z-0 overflow-hidden flex-1"
+          class="bg-black text-white rounded-3xl p-8 relative z-0 overflow-hidden flex-1"
         >
           <div class="text-sm mb-2">Overall Amount</div>
           <div class="text-base font-bold w-full text-left mt-6">
@@ -46,7 +46,7 @@
 
         <!-- Withdrawn Amount -->
         <div
-          class="bg-black text-white rounded-3xl p-6 relative z-0 overflow-hidden flex-1"
+          class="bg-black text-white rounded-3xl p-8 relative z-0 overflow-hidden flex-1"
         >
           <div class="text-sm mb-2">Withdrawn Amount</div>
           <div class="text-base font-bold w-full text-left mt-6">
@@ -70,7 +70,7 @@
       >
         <div>
           <div class="text-sm mb-2">No. of Catalogue</div>
-          <div class="text-2xl font-bold absolute bottom-4">60</div>
+          <div class="text-5xl font-bold absolute bottom-4">{{ catalogues.length }}</div>
         </div>
         <div class="absolute bottom-4 right-4">
           <img src="../assets/images/vector-arrow.svg" alt="" class="h-6">
@@ -115,11 +115,72 @@
 
 <script>
 import recentTransaction from "../components/recentTransaction.vue";
+import { showErrorToast, showInfoToast } from "@/services/toastService";
+import apiService from "@/services/apiService";
 
 export default {
   name: "DashboardPage",
   components: {
     recentTransaction,
+  },
+  data() {
+    return {
+      balance: "",
+      catalogues: [],
+      currentPage: 1,
+      perPage: 10,
+      totalPages: 1,
+      totalItems: 0,
+    };
+  },
+  methods:{
+    async fetchBalance() {
+      try {
+        const response = await apiService.getWallet();
+        this.balance = response.data.balance;
+      } catch (error) {
+        console.error('API error:', error);
+        if (error.response) {
+          console.error('API error response:', error.response);
+        }
+        await showErrorToast(error.response?.data?.message || "Failed to load balance");
+      }
+    },
+     async fetchCatalogues(page = 1) {
+      this.loading = true;
+      try {
+        await showInfoToast("Loading catalogues...");
+        const token = localStorage.getItem('authToken');
+        if (!token) {
+          await showErrorToast('You are not logged in. Please log in again.');
+          throw new Error('No authToken found in localStorage. Please log in again.');
+        }
+        const identifier = localStorage.getItem("identifier");
+        if (!identifier) {
+          await showErrorToast("No identifier found in localStorage. Please log in again.");
+          throw new Error("No identifier found in localStorage. Please log in again.");
+        }
+        const params = { identifier, per_page: this.perPage, page };
+        const response = await apiService.getAllCatalogues(params);
+        if (!response?.data?.catalogues) {
+          throw new Error('Invalid response format from server');
+        }
+        this.catalogues = response.data.catalogues.data || [];
+        this.currentPage = response.data.catalogues.current_page || 1;
+        this.totalPages = response.data.catalogues.last_page || 1;
+        this.totalItems = response.data.catalogues.total || 0;
+      } catch (error) {
+        this.error = error;
+        console.error('API error:', error);
+        await showErrorToast(error.response?.data?.message || "Failed to load catalogues");
+      } finally {
+        this.loading = false;
+      }
+    },
+  },
+  mounted() {
+    this.fetchBalance();
+    this.fetchCatalogues(1);
   },
 };
 </script>

@@ -33,14 +33,31 @@
             <img src="../assets/images/label-icon.svg" alt="" />
           </div>
         </label>
-        <select
-          class="border rounded-full p-3 text-xs appearance-none bg-no-repeat bg-right pr-8"
-          v-model="formData.composer"
-        >
-          <option disabled value="">Select Composer</option>
-          <option>Composer A</option>
-          <option>Composer B</option>
-        </select>
+        <template v-if="user && user.role === 'composer'">
+          <input
+            type="text"
+            class="border rounded-full p-3 text-xs bg-gray-100 cursor-not-allowed"
+            :value="user.name"
+            disabled
+          />
+        </template>
+        <template v-else>
+          <select
+            v-if="composers.length"
+            class="border rounded-full p-3 text-xs appearance-none bg-no-repeat bg-right pr-8"
+            v-model="formData.composer_id"
+          >
+            <option disabled value="">Select Composer</option>
+            <option
+              v-for="composer in composers"
+              :key="composer.id"
+              :value="composer.id"
+            >
+              {{ composer.name }}
+            </option>
+          </select>
+          <p v-else class="text-sm text-gray-500">No composers found.</p>
+        </template>
       </div>
 
       <div class="flex flex-col gap-1">
@@ -50,7 +67,11 @@
             <img src="../assets/images/label-icon.svg" alt="" />
           </div>
         </label>
-        <input type="text" v-model="formData.performer" class="border rounded-full p-3 text-xs" />
+        <input
+          type="text"
+          v-model="formData.performer"
+          class="border rounded-full p-3 text-xs"
+        />
       </div>
 
       <div class="flex flex-col gap-1">
@@ -60,7 +81,11 @@
             <img src="../assets/images/label-icon.svg" alt="" />
           </div>
         </label>
-        <input type="text" v-model="formData.performer_name" class="border rounded-full p-3 text-xs" />
+        <input
+          type="text"
+          v-model="formData.performer_name"
+          class="border rounded-full p-3 text-xs"
+        />
       </div>
 
       <!-- Row 2 -->
@@ -71,7 +96,11 @@
             <img src="../assets/images/label-icon.svg" alt="" />
           </div>
         </label>
-        <input type="text" v-model="formData.track_title" class="border rounded-full p-3 text-xs" />
+        <input
+          type="text"
+          v-model="formData.title"
+          class="border rounded-full p-3 text-xs"
+        />
       </div>
 
       <div class="flex flex-col gap-1">
@@ -81,7 +110,11 @@
             <img src="../assets/images/label-icon.svg" alt="" />
           </div>
         </label>
-        <input type="text" v-model="formData.isrc" class="border rounded-full p-3 text-xs" />
+        <input
+          type="text"
+          v-model="formData.ISRC"
+          class="border rounded-full p-3 text-xs"
+        />
       </div>
 
       <div class="flex flex-col gap-1">
@@ -91,49 +124,62 @@
             <img src="../assets/images/label-icon.svg" alt="" />
           </div>
         </label>
-        <input type="text" v-model="formData.iswc" class="border rounded-full p-3 text-xs" />
+        <input
+          type="text"
+          v-model="formData.ISWC"
+          class="border rounded-full p-3 text-xs"
+        />
       </div>
 
       <!-- Row 3 -->
       <div class="flex flex-col gap-1">
         <label class="font-medium w-full">
           <div class="flex justify-between items-center w-full">
-            <span class=" text-sm">Composer Authorship</span>
+            <span class="text-sm">Composer Authorship</span>
             <img src="../assets/images/label-icon.svg" alt="" />
           </div>
         </label>
-        <select v-model="formData.composer_authorship" class="border rounded-full p-3 text-xs appearance-none bg-no-repeat bg-right pr-8">
+        <select
+          v-model="formData.composer_authorship"
+          class="border rounded-full p-3 text-xs appearance-none bg-no-repeat bg-right pr-8"
+        >
           <option disabled value="">Select Options</option>
-          <option value="">Author A</option>
-          <option value="">Author B</option>
+          <option value="yes">Yes</option>
+          <option value="no">No</option>
         </select>
       </div>
 
       <div class="flex flex-col gap-1">
         <label class="font-medium w-full">
           <div class="flex justify-between items-center w-full">
-            <span class=" text-sm">Composer Performer</span>
+            <span class="text-sm">Composer Performer</span>
             <img src="../assets/images/label-icon.svg" alt="" />
           </div>
         </label>
-        <select v-model="formData.composer_performer" class="border rounded-full p-3 text-xs appearance-none bg-no-repeat bg-right pr-8">
+        <select
+          v-model="formData.composer_performer"
+          class="border rounded-full p-3 text-xs appearance-none bg-no-repeat bg-right pr-8"
+        >
           <option disabled value="">Select Options</option>
-          <option value="">Composer A</option>
-          <option value="">Composer B</option>
+          <option value="yes">Yes</option>
+          <option value="no">No</option>
         </select>
       </div>
 
       <div class="flex flex-col gap-1">
         <label class="font-medium w-full">
           <div class="flex justify-between items-center w-full">
-            <span class=" text-sm">Song Authorship</span>
+            <span class="text-sm">Song Authorship</span>
             <img src="../assets/images/label-icon.svg" alt="" />
           </div>
         </label>
-        <select v-model="formData.song_authorship" class="border rounded-full p-3 text-xs appearance-none bg-no-repeat bg-right pr-8">
+        <select
+          v-model="formData.song_authorship"
+          class="border rounded-full p-3 text-xs appearance-none bg-no-repeat bg-right pr-8"
+        >
           <option disabled value="">Select Options</option>
-          <option value="">Song A</option>
-          <option value="">Song B</option>
+          <option value="yes">Yes</option>
+          <option value="no">No</option>
         </select>
       </div>
 
@@ -141,46 +187,60 @@
       <div class="flex flex-col gap-1">
         <label class="font-medium w-full">
           <div class="flex justify-between items-center w-full">
-            <span class=" text-sm">Vocal Performance</span>
+            <span class="text-sm">Vocal Performance</span>
             <img src="../assets/images/label-icon.svg" alt="" />
           </div>
         </label>
-        <select v-model="formData.vocal_performance" class="border rounded-full p-3 text-xs appearance-none bg-no-repeat bg-right pr-8">
+        <select
+          v-model="formData.vocal_performance"
+          class="border rounded-full p-3 text-xs appearance-none bg-no-repeat bg-right pr-8"
+        >
           <option disabled value="">Select Options</option>
-          <option value="">Vocal A</option>
-          <option value="">Vocal B</option>
+          <option value="yes">Yes</option>
+          <option value="no">No</option>
         </select>
       </div>
 
       <div class="flex flex-col gap-1">
         <label class="font-medium w-full">
           <div class="flex justify-between items-center w-full">
-            <span class=" text-sm">Publishing Interest</span>
+            <span class="text-sm">Publishing Interest</span>
             <img src="../assets/images/label-icon.svg" alt="" />
           </div>
         </label>
-        <input type="text" v-model="formData.publishing_interest" class="border rounded-full p-3 text-sm" />
+        <input
+          type="text"
+          v-model="formData.total_estimated_publishing_interest"
+          class="border rounded-full p-3 text-sm"
+        />
       </div>
 
       <div class="flex flex-col gap-1">
         <label class="font-medium w-full">
           <div class="flex justify-between items-center w-full">
-            <span class=" text-sm">Genre</span>
+            <span class="text-sm">Genre</span>
             <img src="../assets/images/label-icon.svg" alt="" />
           </div>
         </label>
-        <input type="text" v-model="formData.genre" class="border rounded-full p-3 text-sm" />
+        <input
+          type="text"
+          v-model="formData.genre"
+          class="border rounded-full p-3 text-sm"
+        />
       </div>
 
       <!-- Row 5 -->
       <div class="flex flex-col gap-1">
         <label class="font-medium w-full">
           <div class="flex justify-between items-center w-full">
-            <span class=" text-sm">Mood</span>
+            <span class="text-sm">Mood</span>
             <img src="../assets/images/label-icon.svg" alt="" />
           </div>
         </label>
-        <select v-model="formData.mood" class="border rounded-full p-3 text-xs appearance-none bg-no-repeat bg-right pr-8">
+        <select
+          v-model="formData.mood"
+          class="border rounded-full p-3 text-xs appearance-none bg-no-repeat bg-right pr-8"
+        >
           <option disabled value="">Select Options</option>
           <option value="">Mood A</option>
           <option value="">Mood B</option>
@@ -190,32 +250,43 @@
       <div class="flex flex-col gap-1">
         <label class="font-medium w-full">
           <div class="flex justify-between items-center w-full">
-            <span class=" text-sm">Theme</span>
+            <span class="text-sm">Theme</span>
             <img src="../assets/images/label-icon.svg" alt="" />
           </div>
         </label>
-        <input type="text" v-model="formData.theme" class="border rounded-full p-3 text-sm" />
+        <input
+          type="text"
+          v-model="formData.theme"
+          class="border rounded-full p-3 text-sm"
+        />
       </div>
 
       <div class="flex flex-col gap-1">
         <label class="font-medium w-full">
           <div class="flex justify-between items-center w-full">
-            <span class=" text-sm">Vocals</span>
+            <span class="text-sm">Vocals</span>
             <img src="../assets/images/label-icon.svg" alt="" />
           </div>
         </label>
-        <input type="text" v-model="formData.vocals" class="border rounded-full p-3 text-sm" />
+        <input
+          type="text"
+          v-model="formData.vocals"
+          class="border rounded-full p-3 text-sm"
+        />
       </div>
 
       <!-- Row 6 -->
       <div class="flex flex-col gap-1">
         <label class="font-medium w-full">
           <div class="flex justify-between items-center w-full">
-            <span class=" text-sm">Mood</span>
+            <span class="text-sm">Mood</span>
             <img src="../assets/images/label-icon.svg" alt="" />
           </div>
         </label>
-        <select v-model="formData.mood" class="border rounded-full p-3 text-xs appearance-none bg-no-repeat bg-right pr-8">
+        <select
+          v-model="formData.mood"
+          class="border rounded-full p-3 text-xs appearance-none bg-no-repeat bg-right pr-8"
+        >
           <option disabled value="">Select Options</option>
           <option value="">Mood A</option>
           <option value="">Mood B</option>
@@ -225,17 +296,21 @@
       <div class="flex flex-col gap-1">
         <label class="font-medium w-full">
           <div class="flex justify-between items-center w-full">
-            <span class=" text-sm">Year</span>
+            <span class="text-sm">Year</span>
             <img src="../assets/images/label-icon.svg" alt="" />
           </div>
         </label>
-        <input type="text" v-model="formData.year" class="border rounded-full p-3 text-sm" />
+        <input
+          type="text"
+          v-model="formData.year"
+          class="border rounded-full p-3 text-sm"
+        />
       </div>
 
       <div class="flex flex-col gap-1">
         <label class="font-medium w-full">
           <div class="flex justify-between items-center w-full">
-            <span class=" text-sm">Song Link</span>
+            <span class="text-sm">Song Link</span>
             <img src="../assets/images/label-icon.svg" alt="" />
           </div>
         </label>
@@ -246,13 +321,6 @@
             class="border rounded-full p-3 text-sm flex-1"
             v-model="formData.song_link"
           />
-          <button
-            type="button"
-            class="bg-green-400 text-black text-xl rounded-full p-3 flex items-center justify-center"
-            title="Upload music"
-          >
-            ⬆
-          </button>
         </div>
       </div>
     </form>
@@ -273,49 +341,66 @@
 <script>
 import apiService from "@/services/apiService";
 import {
-  showLoadingAlert,
-  showSuccessAlert,
-  showErrorAlert,
-} from "@/services/reusableService";
+  showSuccessToast,
+  showErrorToast,
+  showInfoToast,
+} from "@/services/toastService";
 
 export default {
   data() {
+    const user = JSON.parse(localStorage.getItem("user"));
+    const identifier = localStorage.getItem("identifier");
     return {
       formData: {
-        composer: "",
+        source: user && user.role === "composer" ? "self" : "partner",
+        composer_id: user && user.role === "composer" ? identifier : "",
         performer: "",
         performer_name: "",
-        track_title: "",
-        isrc: "",
-        iswc: "",
+        title: "",
+        ISRC: "",
+        ISWC: "",
         composer_authorship: "",
         composer_performer: "",
         song_authorship: "",
         vocal_performance: "",
-        publishing_interest: "",
+        total_estimated_publishing_interest: "",
         genre: "",
         mood: "",
         theme: "",
         vocals: "",
         year: "",
         song_link: "",
-        source: "partner",
-        composer_id: this.composer_id
       },
+      user,
+      composers: [], // For partner dropdown
     };
+  },
+  async mounted() {
+    if (this.user && this.user.role !== "composer") {
+      try {
+        const identifier = localStorage.getItem("identifier");
+        const res = await apiService.getAllComposers(identifier);
+        console.log("Full response:", res.data);
+        this.composers = res.data.composers?.data || [];
+      } catch (e) {
+        showErrorToast("Failed to load composers");
+        console.error("Composer fetch error:", e);
+      }
+    }
   },
   methods: {
     async handleSubmit() {
       try {
-        await showLoadingAlert("Adding catalogue...");
-        const response = await apiService.addCatalogue(this.formData);
-        await showSuccessAlert("Catalogue added successfully!");
-        console.log(response.data);
+        await showInfoToast("Adding catalogue...");
+        // Send all form data to backend
+        await apiService.addCatalogue({ ...this.formData });
+        await showSuccessToast("Catalogue added successfully!");
+        this.$router.push("/catalogue");
       } catch (error) {
         const message =
           error.response?.data?.message ||
           "Something went wrong. Please try again.";
-        showErrorAlert(message);
+        showErrorToast(message);
         console.error("Failed to add catalogue:", error);
       }
     },
