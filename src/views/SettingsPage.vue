@@ -15,7 +15,7 @@
           />
           <div>
             <h2 class="text-2xl font-light">
-              Tomisin <span class="font-bold">Peters</span>
+              {{ user.name }}
             </h2>
             <div class="flex gap-3 mt-2">
               <span
@@ -30,10 +30,10 @@
                     class="w-3.5 h-3.5"
                   />
                 </div>
-                Wizkid
+                {{ user.legal_name || 'not recorded' }}
               </span>
               <span class="bg-white text-black text-xs px-4 py-1 rounded-full">
-                Nigeria</span
+                {{ user.country || 'not recorded' }}</span
               >
             </div>
           </div>
@@ -161,6 +161,7 @@ export default {
           route: "/settings/legal-information",
         },
       ],
+      user: JSON.parse(localStorage.getItem("user")),
     };
   },
 };

@@ -45,7 +45,7 @@
               :class="{ 'text-green': $route.path === '/notifications' }"
             >
               <div
-                class="absolute right-[-2px] top-1/2 -translate-y-1/2 w-1 h-10 bg-green rounded-full transition-opacity"
+                class="absolute right-[-1px] top-1/2 -translate-y-1/2 w-1 h-10 bg-green rounded-full transition-opacity"
                 :class="{
                   'opacity-100': $route.path === '/notifications',
                   'opacity-0': $route.path !== '/notifications',
@@ -69,7 +69,7 @@
               :class="{ 'text-green': $route.path.startsWith('/settings') }"
             >
               <div
-                class="absolute right-[-2px] top-1/2 -translate-y-1/2 w-1 h-10 bg-green rounded-full transition-opacity"
+                class="absolute right-[-1px] top-1/2 -translate-y-1/2 w-1 h-10 bg-green rounded-full transition-opacity"
                 :class="{
                   'opacity-100': $route.path.startsWith('/settings'),
                   'opacity-0': !$route.path.startsWith('/settings'),

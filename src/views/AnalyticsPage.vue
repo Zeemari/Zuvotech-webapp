@@ -75,13 +75,13 @@
     </div>
 
     <!-- Song Ranking -->
-    <div class="bg-white rounded-3xl shadow-md p-6 border">
+    <div class="bg-white rounded-[50px] shadow-md p-6 border">
       <div class="flex items-center justify-between mb-4">
         <h2 class="flex items-center text-lg text-gray-700">
           <span
             class="bg-green text-black rounded-full p-2 mr-2 w-10 h-10 flex items-center justify-center"
           >
-            <img src="../assets/images/song-ranking.svg" alt="">
+            <img src="../assets/images/song-ranking.svg" alt="" />
           </span>
           Song Ranking
         </h2>
@@ -101,56 +101,116 @@
         </div>
       </div>
 
-      <!-- Song Table -->
-      <table
-        class="w-full text-sm table-auto border-separate border-spacing-y-4"
+      <!-- Song Table Header -->
+      <div
+        class="grid grid-cols-12 text-sm text-gray-500 font-semibold mb-8 px-6 mt-6"
       >
-        <thead>
-          <tr class="text-gray-500 text-left">
-            <th class="px-4"></th>
-            <th class="px-4">Song</th>
-            <th class="px-4">Singer</th>
-            <th class="px-4">Streaming Metrics</th>
-            <th class="px-4">Position</th>
-            <th class="px-4">Release date</th>
-            <th class="px-4 text-right">Amount made</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr
-            v-for="i in 3"
-            :key="i"
-            class="bg-white border border-gray-500 rounded-full shadow-sm overflow-hidden"
-          >
-            <td class="p-3">
-                <div
-                  class="bg-green text-black w-6 h-6 rounded-full flex items-center justify-center"
-                >
-                  {{ i }}
-                </div>
-            </td>
-            <td class="px-4 py-4 font-semibold">I believe I can fly</td>
-            <td class="px-4 py-4">Williams</td>
-            <td class="px-4 py-4">50,000,495</td>
-            <td class="px-4 py-4 font-bold text-green-500">
-              350th <span class="inline-block">↑</span>
-            </td>
-            <td class="px-4 py-4">10.09.2025</td>
-            <td
-              class="px-4 py-4 font-semibold text-right text-green-800"
+        <div class="col-span-1"></div>
+        <div class="col-span-2">Song</div>
+        <div class="col-span-2">Singer</div>
+        <div class="col-span-2">Streaming Metrics</div>
+        <div class="col-span-1">Position</div>
+        <div class="col-span-2">Release date</div>
+        <div class="col-span-2">Amount made</div>
+      </div>
+
+      <!-- Scrollable Song List -->
+      <div class="relative h-96">
+        <!-- Scrollable Area -->
+        <div class="h-full overflow-y-auto pr-1">
+          <div class="space-y-3 pb-24">
+            <!-- Extra bottom padding for visibility -->
+            <!-- Scrollable Song Items -->
+            <div
+              v-for="i in 39"
+              :key="i"
+              class="bg-white border border-gray-200 rounded-full py-5 px-6 ml-4 grid grid-cols-12 items-center shadow-sm"
             >
-              ₦105,3005,000.89
-            </td>
-          </tr>
-        </tbody>
-      </table>
+              <!-- Index with left border -->
+              <div
+                class="col-span-1 text-sm text-gray-500 font-semibold border-r border-gray-300 pl-2"
+              >
+                {{ i }}
+              </div>
+              <div class="col-span-2 font-semibold text-gray-700">
+                I believe I can fly
+              </div>
+              <div class="col-span-2 text-gray-700 text-sm">Williams</div>
+              <div class="col-span-2 text-gray-700 text-sm">50,000,495</div>
+              <div class="col-span-1 flex items-center space-x-1">
+                <span class="font-bold text-black text-sm">350th</span>
+                <svg
+                  class="w-6 h-6 text-green"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    d="M14.707 12.707a1 1 0 01-1.414 0L10 9.414l-3.293 3.293a1 1 0 01-1.414-1.414l4-4a1 1 0 011.414 0l4 4a1 1 0 010 1.414z"
+                  />
+                </svg>
+              </div>
+              <div class="col-span-2 text-gray-700 text-sm">10.09.2025</div>
+              <div class="col-span-2 font-semibold text-gray-700 text-sm">
+                ₦105,3005,000.89
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fixed Bottom Item -->
+        <div
+          class="absolute bottom-0 left-0 right-2 bg-lime-100 border border-gray-200 rounded-full py-5 px-6 ml-4 grid grid-cols-12 items-center shadow-sm z-10"
+        >
+          <div
+            class="col-span-1 text-sm text-gray-500 font-semibold border-r border-gray-300"
+          >
+            40
+          </div>
+          <div class="col-span-2 font-semibold text-gray-700">Rush</div>
+          <div class="col-span-2 text-gray-700 text-sm">Williams</div>
+          <div class="col-span-2 text-gray-700 text-sm">50,000,495</div>
+          <div class="col-span-1 flex items-center space-x-1">
+            <span class="font-bold text-black text-sm">350th</span>
+            <svg
+              class="w-6 h-6 text-green"
+              fill="currentColor"
+              viewBox="0 0 20 20"
+            >
+              <path
+                d="M14.707 12.707a1 1 0 01-1.414 0L10 9.414l-3.293 3.293a1 1 0 01-1.414-1.414l4-4a1 1 0 011.414 0l4 4a1 1 0 010 1.414z"
+              />
+            </svg>
+          </div>
+          <div class="col-span-2 text-gray-700 text-sm">10.09.2025</div>
+          <div class="col-span-2 font-semibold text-gray-700 text-sm">
+            ₦105,3005,000.89
+          </div>
+        </div>
+      </div>
     </div>
+
+    <!-- Location based section -->
+    <locationBased />
+    <topRoyalty />
+    <topStreams />
+    <songRanking />
   </main>
 </template>
 
 <script>
+import locationBased from "../components/locationBased.vue";
+import topRoyalty from "../components/topRoyalty.vue";
+import topStreams from "../components/topStreams.vue";
+import songRanking from "../components/songRanking.vue";
+
 export default {
   name: "AnalyticsPage",
+  components: {
+    locationBased,
+    topRoyalty,
+    topStreams,
+    songRanking,
+  },
 };
 </script>
 
