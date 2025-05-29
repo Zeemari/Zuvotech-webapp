@@ -43,12 +43,6 @@
               <p class="text-sm text-gray-500 mt-1">{{ item.description }}</p>
             </div>
           </div>
-  
-          <!-- Right side action -->
-          <div class="flex flex-col items-end">
-            <div class="h-full w-[1px] bg-green"></div>
-            <button class="text-green-700 font-medium text-sm mt-1">{{ item.action }}</button>
-          </div>
         </div>
       </div>
     </main>

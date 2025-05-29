@@ -102,7 +102,7 @@
         v-for="item in settings"
         :key="item.label"
         :to="item.route"
-        class="flex items-center justify-between p-2 border border-gray-200 rounded-3xl hover:bg-gray-100 transition"
+        class="flex items-center justify-between p-4 border border-gray-200 rounded-3xl hover:bg-gray-100 transition"
       >
         <div class="flex items-center gap-4">
           <div
